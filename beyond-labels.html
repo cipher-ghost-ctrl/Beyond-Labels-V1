@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyond Labels Ltd | Human-Centred Coaching, Therapy & HR Consultancy</title>
+  <meta name="description" content="Beyond Labels Ltd offers therapeutic support, neurodiversity coaching, HR consultancy, and rehabilitation mentoring. Led by Kat Randhawa MBA CMgr MCIPD. Culturally responsive sessions in English, Punjabi and Urdu." />
+  <meta property="og:title" content="Beyond Labels Ltd | Human is the Only Label We Need" />
+  <meta property="og:description" content="Professional coaching, therapy and HR consultancy with Kat Randhawa. Supporting individuals, organisations, and culturally diverse communities." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://beyondlabels.org" />
+  <meta property="og:image" content="https://beyondlabels.org/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://beyondlabels.org" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─── */
+    :root {
+      --white:   #FAFAF8;
+      --charcoal:#1E1E1E;
+      --mid:     #4A4A4A;
+      --muted:   #8A8A8A;
+      --border:  #E8E6E1;
+      --cream:   #F5F3EE;
+
+      /* Rainbow accents — used sparingly */
+      --r1: #E94B3C; /* red    */
+      --r2: #F07C3A; /* orange */
+      --r3: #F5C842; /* yellow */
+      --r4: #5AB963; /* green  */
+      --r5: #3B82C4; /* blue   */
+      --r6: #8B5CF6; /* violet */
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+
+      --max: 1160px;
+      --gap: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--charcoal);
+      line-height: 1.7;
+      font-size: 1rem;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── UTILITY ─── */
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 5vw, 3rem);
+    }
+
+    .label-tag {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    /* ─── RAINBOW RULE ─── */
+    .rainbow-rule {
+      display: flex;
+      height: 4px;
+      width: 100%;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .rainbow-rule span {
+      flex: 1;
+    }
+    .rainbow-rule span:nth-child(1) { background: var(--r1); }
+    .rainbow-rule span:nth-child(2) { background: var(--r2); }
+    .rainbow-rule span:nth-child(3) { background: var(--r3); }
+    .rainbow-rule span:nth-child(4) { background: var(--r4); }
+    .rainbow-rule span:nth-child(5) { background: var(--r5); }
+    .rainbow-rule span:nth-child(6) { background: var(--r6); }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(250,250,248,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-logo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--r5), var(--r6));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--mid);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--charcoal); }
+
+    .nav-cta {
+      background: var(--charcoal);
+      color: var(--white) !important;
+      padding: 0.55rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: #333 !important; transform: translateY(-1px); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--charcoal);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      z-index: 99;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--mid);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--charcoal); }
+    .mobile-menu .nav-cta {
+      text-align: center;
+      padding: 0.75rem;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      padding-top: 72px;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.07;
+    }
+    .hero-bg-circle-1 {
+      width: 600px;
+      height: 600px;
+      top: -200px;
+      right: -200px;
+      background: radial-gradient(circle, var(--r5), transparent 70%);
+    }
+    .hero-bg-circle-2 {
+      width: 400px;
+      height: 400px;
+      bottom: -100px;
+      left: -100px;
+      background: radial-gradient(circle, var(--r4), transparent 70%);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gap);
+      align-items: center;
+      padding-block: 5rem;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+      line-height: 1.1;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 1.5rem;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--r5);
+    }
+
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      font-style: italic;
+      color: var(--mid);
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    .hero-body {
+      font-size: 1.05rem;
+      color: var(--mid);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--charcoal);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      background: #2a2a2a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--charcoal);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.9rem 1.5rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+      text-decoration: none;
+    }
+    .btn-secondary:hover {
+      border-color: var(--charcoal);
+      transform: translateY(-2px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* Logo placeholder */
+    .logo-placeholder {
+      width: 100%;
+      max-width: 460px;
+      aspect-ratio: 4/3;
+      background: var(--cream);
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-left: auto;
+    }
+    .logo-placeholder-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .logo-placeholder-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    /* When real logo is dropped in: replace .logo-placeholder with <img src="logo.png" alt="Beyond Labels Ltd" style="width:100%;max-width:460px;"> */
+
+    .hero-rainbow {
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 3rem;
+      }
+      .hero-body { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-eyebrow { justify-content: center; }
+      .logo-placeholder { margin-inline: auto; max-width: 320px; }
+    }
+
+    /* ─── TRUST BAR ─── */
+    .trust-bar {
+      background: var(--cream);
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      justify-content: center;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--mid);
+    }
+    .trust-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding-block: clamp(4rem, 8vw, 7rem); }
+
+    .section-header {
+      margin-bottom: 3.5rem;
+    }
+    .section-header.centered { text-align: center; }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--charcoal);
+      margin-bottom: 1rem;
+    }
+    h2 em { font-style: italic; color: var(--r5); }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--mid);
+      max-width: 580px;
+      line-height: 1.75;
+    }
+    .section-header.centered .section-sub { margin-inline: auto; }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-photo-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--cream);
+      border-radius: 16px;
+      border: 2px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .about-accent-block {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 140px;
+      height: 140px;
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    .about-accent-block span { display: block; }
+    .about-accent-block span:nth-child(1) { background: var(--r1); }
+    .about-accent-block span:nth-child(2) { background: var(--r3); }
+    .about-accent-block span:nth-child(3) { background: var(--r4); }
+    .about-accent-block span:nth-child(4) { background: var(--r5); }
+    .about-accent-block span:nth-child(5) { background: var(--r2); }
+    .about-accent-block span:nth-child(6) { background: var(--r6); }
+
+    .about-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--charcoal);
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      border-left: 3px solid var(--r5);
+    }
+
+    .about-body {
+      font-size: 1rem;
+      color: var(--mid);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .credential-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .chip {
+      display: inline-block;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      letter-spacing: 0.02em;
+    }
+
+    .about-languages {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+      color: var(--mid);
+      font-weight: 500;
+    }
+    .lang-flag {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+
+    @media (max-width: 760px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-image-wrap { max-width: 340px; margin-inline: auto; }
+    }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--cream); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+      border: 1px solid var(--border);
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .service-card:nth-child(1)::before { background: linear-gradient(90deg, var(--r1), var(--r2)); }
+    .service-card:nth-child(2)::before { background: linear-gradient(90deg, var(--r3), var(--r4)); }
+    .service-card:nth-child(3)::before { background: linear-gradient(90deg, var(--r5), var(--r6)); }
+    .service-card:nth-child(4)::before { background: linear-gradient(90deg, var(--r6), var(--r1)); }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.5rem;
+    }
+    .service-card:nth-child(1) .service-icon { background: #FEF2F2; }
+    .service-card:nth-child(2) .service-icon { background: #ECFDF5; }
+    .service-card:nth-child(3) .service-icon { background: #EFF6FF; }
+    .service-card:nth-child(4) .service-icon { background: #F5F3FF; }
+
+    .service-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 0.75rem;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: var(--mid);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .service-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--mid);
+      background: var(--cream);
+      border-radius: 99px;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid var(--border);
+    }
+
+    /* ─── WHO WE HELP ─── */
+    #who { background: var(--white); }
+
+    .who-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .who-card {
+      padding: 2rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .who-card-num {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0.07;
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      color: var(--charcoal);
+    }
+    .who-card-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 0.75rem;
+    }
+    .who-card-body {
+      font-size: 0.9rem;
+      color: var(--mid);
+      line-height: 1.75;
+    }
+    .who-card-accent {
+      width: 32px;
+      height: 3px;
+      border-radius: 99px;
+      margin-bottom: 1rem;
+    }
+    .who-card:nth-child(1) .who-card-accent { background: var(--r1); }
+    .who-card:nth-child(2) .who-card-accent { background: var(--r4); }
+    .who-card:nth-child(3) .who-card-accent { background: var(--r5); }
+
+    /* ─── APPROACH ─── */
+    #approach { background: var(--charcoal); color: var(--white); }
+
+    #approach .label-tag { color: rgba(255,255,255,0.45); }
+    #approach h2 { color: var(--white); }
+    #approach h2 em { color: var(--r3); }
+    #approach .section-sub { color: rgba(255,255,255,0.6); }
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+      margin-top: 3.5rem;
+    }
+
+    .approach-statement {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-style: italic;
+      line-height: 1.4;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .approach-body {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .pillar-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .pillar:nth-child(1) .pillar-icon { background: rgba(91,185,99,0.2); }
+    .pillar:nth-child(2) .pillar-icon { background: rgba(59,130,196,0.2); }
+    .pillar:nth-child(3) .pillar-icon { background: rgba(245,200,66,0.2); }
+    .pillar:nth-child(4) .pillar-icon { background: rgba(233,75,60,0.15); }
+
+    .pillar-text h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+    .pillar-text p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 760px) {
+      .approach-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--cream); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 1rem;
+    }
+    .contact-info p {
+      font-size: 0.95rem;
+      color: var(--mid);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      font-weight: 500;
+    }
+    .contact-detail-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+
+    .lang-note {
+      margin-top: 1.75rem;
+      padding: 1rem 1.25rem;
+      background: var(--white);
+      border-radius: 10px;
+      border-left: 3px solid var(--r5);
+      font-size: 0.875rem;
+      color: var(--mid);
+      line-height: 1.6;
+    }
+    .lang-note strong { color: var(--charcoal); }
+
+    /* Form */
+    .contact-form {
+      background: var(--white);
+      border-radius: 16px;
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+    }
+    .contact-form h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 0.25rem;
+    }
+    .contact-form p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.02em;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      appearance: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--r5);
+      box-shadow: 0 0 0 3px rgba(59,130,196,0.12);
+    }
+    textarea { resize: vertical; min-height: 110px; }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .form-privacy {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 0.75rem;
+      line-height: 1.5;
+    }
+
+    #form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    #form-success .success-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    #form-success h4 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+    }
+    #form-success p { font-size: 0.9rem; color: var(--mid); }
+
+    @media (max-width: 760px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--charcoal);
+      color: var(--white);
+      padding-block: 3rem 2rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-brand h4 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--white);
+    }
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+      max-width: 260px;
+      line-height: 1.6;
+    }
+
+    .footer-links h5 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1rem;
+    }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.6);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav id="main-nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+          <span class="nav-logo-dot"></span>
+          Beyond Labels
+        </a>
+        <ul class="nav-links">
+          <li><a href="#about">About Kat</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#who">Who We Help</a></li>
+          <li><a href="#approach">Our Approach</a></li>
+          <li><a href="#contact" class="nav-cta">Book a Consultation</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about" onclick="closeMenu()">About Kat</a>
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#who" onclick="closeMenu()">Who We Help</a>
+    <a href="#approach" onclick="closeMenu()">Our Approach</a>
+    <a href="#contact" class="nav-cta" onclick="closeMenu()">Book a Consultation</a>
+  </div>
+
+  <!-- ─── HERO ─── -->
+  <section id="hero">
+    <div class="hero-bg-circle hero-bg-circle-1"></div>
+    <div class="hero-bg-circle hero-bg-circle-2"></div>
+
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="label-tag">Coaching · Therapy · Consultancy</span>
+          </div>
+
+          <h1 class="hero-h1">
+            You are more than<br/>
+            the <em>labels</em><br/>
+            the world has given you.
+          </h1>
+
+          <p class="hero-tagline">"Human is the only label we need."</p>
+
+          <p class="hero-body">
+            Beyond Labels is a professional consultancy and coaching practice led by 
+            Kat Randhawa. We work with individuals, organisations, and communities to 
+            create space for real change — through therapeutic support, neurodiversity 
+            advocacy, HR leadership consultancy, and rehabilitation mentoring.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary">
+              Book a Free Consultation
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#services" class="btn-secondary">Explore services</a>
+          </div>
+        </div>
+
+        <!-- Logo drop zone — replace with <img src="logo.png" alt="Beyond Labels Ltd logo" /> when ready -->
+        <div>
+          <div class="logo-placeholder" role="img" aria-label="Beyond Labels Ltd logo placeholder">
+            <div class="rainbow-rule" style="width: 80px; height: 6px; border-radius: 99px; margin-bottom: 0.75rem;">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <span class="logo-placeholder-label">Beyond Labels Ltd</span>
+            <span class="logo-placeholder-sub">Drop logo image here</span>
+            <span class="logo-placeholder-sub" style="opacity:0.6; font-size: 0.65rem;">Recommended: SVG or PNG, min 460×345px</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-rainbow">
+        <div class="rainbow-rule">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TRUST BAR ─── -->
+  <div class="trust-bar">
+    <div class="container">
+      <div class="trust-inner">
+        <div class="trust-item">
+          <span class="trust-dot" style="background:var(--r1)"></span>
+          MBA · CMgr · MCMI · MCIPD
+        </div>
+        <div class="trust-item">
+          <span class="trust-dot" style="background:var(--r4)"></span>
+          Therapeutic Support &amp; Counselling
+        </div>
+        <div class="trust-item">
+          <span class="trust-dot" style="background:var(--r5)"></span>
+          Neurodiversity Advocacy
+        </div>
+        <div class="trust-item">
+          <span class="trust-dot" style="background:var(--r2)"></span>
+          HR &amp; Leadership Consultancy
+        </div>
+        <div class="trust-item">
+          <span class="trust-dot" style="background:var(--r6)"></span>
+          Sessions in Punjabi &amp; Urdu Available
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── ABOUT ─── -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap">
+          <!-- Replace with <img src="kat-randhawa.jpg" alt="Kat Randhawa, Director of Beyond Labels Ltd"> -->
+          <div class="about-photo-placeholder" role="img" aria-label="Photo of Kat Randhawa">
+            <span class="logo-placeholder-label">Kat Randhawa</span>
+            <span class="logo-placeholder-sub">Drop portrait photo here</span>
+          </div>
+          <div class="about-accent-block" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <span class="label-tag">Meet Kat</span>
+          <h2>Grounded in experience.<br/><em>Rooted in humanity.</em></h2>
+
+          <blockquote class="about-quote">
+            "I've sat with people at their most vulnerable, and I've sat at boardroom tables. 
+            I know that real change happens when people feel truly seen."
+          </blockquote>
+
+          <p class="about-body">
+            Kat Randhawa is the Director and lead practitioner at Beyond Labels Ltd. 
+            With a Master of Business Administration, Chartered Manager status, and 
+            professional memberships across both management and people development, 
+            Kat brings a rare combination of clinical compassion and strategic expertise 
+            to every engagement.
+          </p>
+          <p class="about-body">
+            Her background spans therapeutic practice, neurodiversity advocacy, and senior 
+            HR leadership — meaning she understands the human inside the organisation, 
+            and the organisation's impact on the human. Whether working 1:1 with someone 
+            navigating anxiety or advising a leadership team on inclusion strategy, the 
+            approach is always the same: grounded, boundaried, and deeply human.
+          </p>
+
+          <div class="credential-chips">
+            <span class="chip">MBA</span>
+            <span class="chip">CMgr</span>
+            <span class="chip">MCMI</span>
+            <span class="chip">MCIPD</span>
+            <span class="chip">Chartered Manager</span>
+            <span class="chip">People Development</span>
+          </div>
+
+          <div class="about-languages">
+            <span class="lang-flag" style="background:var(--r5)"></span>
+            Sessions available in English, Punjabi, and Urdu
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICES ─── -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header centered reveal">
+        <span class="label-tag">What We Offer</span>
+        <h2>Four ways we <em>show up</em> for you</h2>
+        <p class="section-sub">
+          Whether you're an individual looking for support, or an organisation building a more 
+          inclusive culture, we have a service designed around where you are right now.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">🌱</div>
+          <h3 class="service-title">Therapeutic Support</h3>
+          <p class="service-desc">
+            1:1 sessions that create a safe, boundaried space to explore anxiety, trauma, 
+            bereavement, low self-esteem, and life transitions. Kat works at your pace — 
+            never pushing, always present. Culturally responsive practice available.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">Anxiety</span>
+            <span class="service-tag">Trauma</span>
+            <span class="service-tag">Bereavement</span>
+            <span class="service-tag">Self-Esteem</span>
+            <span class="service-tag">Life Transitions</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">🧠</div>
+          <h3 class="service-title">Neurodiversity Coaching</h3>
+          <p class="service-desc">
+            Specialist coaching and advocacy for individuals with ADHD, Autism, and other 
+            neurotypes. We help you understand how your brain works — not as a deficit, 
+            but as a different and valid way of experiencing the world.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">ADHD</span>
+            <span class="service-tag">Autism</span>
+            <span class="service-tag">Advocacy</span>
+            <span class="service-tag">Workplace Support</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">🏛️</div>
+          <h3 class="service-title">HR &amp; Leadership Consultancy</h3>
+          <p class="service-desc">
+            Strategic consultancy for organisations ready to build genuinely inclusive 
+            cultures. From policy development to leadership coaching, Kat brings both 
+            the HR framework and the human insight to make change stick.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">Inclusion Strategy</span>
+            <span class="service-tag">Policy</span>
+            <span class="service-tag">Leadership</span>
+            <span class="service-tag">Wellbeing</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon">🤝</div>
+          <h3 class="service-title">Rehabilitation Mentoring</h3>
+          <p class="service-desc">
+            Structured mentoring for individuals navigating a return to work, recovery from 
+            illness or crisis, or rebuilding confidence after a significant life event. 
+            Practical, compassionate, and outcome-focused.
+          </p>
+          <div class="service-tags">
+            <span class="service-tag">Return to Work</span>
+            <span class="service-tag">Recovery</span>
+            <span class="service-tag">Confidence</span>
+            <span class="service-tag">Mentoring</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WHO WE HELP ─── -->
+  <section id="who">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label-tag">Who We Work With</span>
+        <h2>Everyone who has ever felt<br/><em>mislabelled.</em></h2>
+        <p class="section-sub">
+          Beyond Labels exists for those who've been put in a box — and those who are 
+          ready to step out of it. Our work spans individuals, teams, and whole organisations.
+        </p>
+      </div>
+
+      <div class="who-grid">
+        <div class="who-card reveal">
+          <span class="who-card-num">01</span>
+          <div class="who-card-accent"></div>
+          <h3 class="who-card-title">Individuals &amp; Families</h3>
+          <p class="who-card-body">
+            People navigating mental health challenges, grief, neurodivergent diagnoses, 
+            or simply a season of life that feels overwhelming. You don't need to be 
+            in crisis to deserve support — curiosity and readiness are enough.
+          </p>
+        </div>
+
+        <div class="who-card reveal reveal-delay-1">
+          <span class="who-card-num">02</span>
+          <div class="who-card-accent"></div>
+          <h3 class="who-card-title">Organisations &amp; Teams</h3>
+          <p class="who-card-body">
+            HR leaders, managers, and executive teams who know that their culture could 
+            better reflect their values. We work alongside you to develop policy, 
+            upskill leadership, and embed genuine inclusion — not just the paperwork.
+          </p>
+        </div>
+
+        <div class="who-card reveal reveal-delay-2">
+          <span class="who-card-num">03</span>
+          <div class="who-card-accent"></div>
+          <h3 class="who-card-title">Culturally Diverse Communities</h3>
+          <p class="who-card-body">
+            For those who have found that mainstream services don't always feel culturally 
+            resonant, Kat offers sessions in English, Punjabi, and Urdu — bringing 
+            the same professional depth with the warmth of cultural understanding.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── APPROACH ─── -->
+  <section id="approach">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label-tag">Our Approach</span>
+        <h2>What it feels like to work with<br/><em>Beyond Labels.</em></h2>
+        <p class="section-sub">
+          We don't do tick-box therapy or off-the-shelf consultancy. Every engagement 
+          begins with listening — genuinely, without agenda.
+        </p>
+      </div>
+
+      <div class="approach-grid">
+        <div class="reveal">
+          <p class="approach-statement">
+            "A safe, boundaried, non-judgemental space where your whole self is welcome."
+          </p>
+          <p class="approach-body">
+            From the very first conversation, you'll notice that Beyond Labels feels different. 
+            There's no pressure to perform, no jargon to decode, and no expectation that 
+            you arrive with your story already neat and tidy. We meet people where they are.
+          </p>
+          <p class="approach-body">
+            Whether you're an individual working through something deeply personal, or a 
+            leadership team embarking on cultural change, the same principles apply: 
+            honesty, care, professional rigour, and an unwavering belief in your capacity 
+            to grow.
+          </p>
+          <a href="#contact" class="btn-primary" style="margin-top: 0.5rem;">
+            Begin the conversation
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div class="pillars reveal reveal-delay-1">
+          <div class="pillar">
+            <div class="pillar-icon">🛡️</div>
+            <div class="pillar-text">
+              <h4>Safe &amp; Boundaried</h4>
+              <p>Clear professional boundaries create the container for real openness. You'll always know what to expect.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">💙</div>
+            <div class="pillar-text">
+              <h4>Non-Judgemental</h4>
+              <p>Whatever has brought you here, you will be met with warmth and zero assumptions about your experience.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">✨</div>
+            <div class="pillar-text">
+              <h4>Culturally Responsive</h4>
+              <p>Kat understands that identity, heritage, and community shape how we experience challenge and support.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🎯</div>
+            <div class="pillar-text">
+              <h4>Outcome-Focused</h4>
+              <p>Every engagement has a purpose. We work toward meaningful progress — not indefinite dependency.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ─── -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header centered reveal">
+        <span class="label-tag">Get in Touch</span>
+        <h2>Let's start with a<br/><em>conversation.</em></h2>
+        <p class="section-sub">
+          Your free initial consultation is a chance to meet Kat, ask questions, 
+          and find out if Beyond Labels is the right fit — with no pressure and 
+          no obligation.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3>You don't have to have it all figured out.</h3>
+          <p>
+            Just reach out. The first step is simply getting in touch. Kat will personally 
+            respond to every enquiry and arrange a free 20-minute consultation call to 
+            talk through what you're looking for.
+          </p>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📧</div>
+            <a href="mailto:hello@beyondlabels.org">hello@beyondlabels.org</a>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">🌐</div>
+            <span>beyondlabels.org</span>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📍</div>
+            <span>West Midlands, UK &amp; Online Nationwide</span>
+          </div>
+
+          <div class="lang-note">
+            <strong>Punjabi &amp; Urdu sessions available.</strong><br/>
+            Please let us know in your enquiry if you'd prefer to work in Punjabi 
+            or Urdu — Kat will be happy to accommodate.
+          </div>
+        </div>
+
+        <div class="contact-form reveal reveal-delay-1">
+          <h3>Book a Free Consultation</h3>
+          <p>We'll aim to respond within one working day.</p>
+
+          <form id="enquiry-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="first-name">First name *</label>
+                <input type="text" id="first-name" name="first_name" required placeholder="Your first name" />
+              </div>
+              <div class="form-group">
+                <label for="last-name">Last name *</label>
+                <input type="text" id="last-name" name="last_name" required placeholder="Your last name" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email address *</label>
+              <input type="email" id="email" name="email" required placeholder="you@example.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone number (optional)</label>
+              <input type="tel" id="phone" name="phone" placeholder="+44 7700 000000" />
+            </div>
+
+            <div class="form-group">
+              <label for="enquiry-type">What brings you here? *</label>
+              <select id="enquiry-type" name="enquiry_type" required>
+                <option value="" disabled selected>Select a service area…</option>
+                <option value="therapeutic">Therapeutic Support (1:1)</option>
+                <option value="neurodiversity">Neurodiversity Coaching</option>
+                <option value="hr">HR &amp; Leadership Consultancy</option>
+                <option value="mentoring">Rehabilitation Mentoring</option>
+                <option value="language">Punjabi / Urdu Session</option>
+                <option value="other">Something else</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Tell us a little about what you're looking for *</label>
+              <textarea id="message" name="message" required placeholder="There's no right or wrong answer here — just share what feels relevant."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary form-submit">
+              Send my enquiry
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="form-privacy">
+              Your details are kept confidential. We will never share your information 
+              with third parties without your consent. <a href="#" style="color:var(--r5);">Privacy notice</a>.
+            </p>
+          </form>
+
+          <div id="form-success">
+            <div class="success-icon">🌈</div>
+            <h4>Thank you for reaching out.</h4>
+            <p>Kat will be in touch personally within one working day. You've taken a brave first step.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h4>Beyond Labels Ltd</h4>
+          <p>Human-centred coaching, therapy and HR consultancy. Registered in England &amp; Wales.</p>
+        </div>
+
+        <div class="footer-links">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#services">Therapeutic Support</a></li>
+            <li><a href="#services">Neurodiversity Coaching</a></li>
+            <li><a href="#services">HR Consultancy</a></li>
+            <li><a href="#services">Rehabilitation Mentoring</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#about">About Kat</a></li>
+            <li><a href="#approach">Our Approach</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="mailto:hello@beyondlabels.org">hello@beyondlabels.org</a></li>
+            <li><a href="https://beyondlabels.org">beyondlabels.org</a></li>
+            <li><a href="#contact">Book a Consultation</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rainbow-rule" style="margin-bottom: 1.5rem; opacity: 0.4;">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 Beyond Labels Ltd. All rights reserved.</p>
+        <p>"Human is the only label we need."</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ─── NAV SCROLL EFFECT ───
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // ─── MOBILE MENU ───
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+    }
+
+    // ─── SCROLL REVEAL ───
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ─── FORM ───
+    const form = document.getElementById('enquiry-form');
+    const formSuccess = document.getElementById('form-success');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const required = form.querySelectorAll('[required]');
+      let valid = true;
+      required.forEach(field => {
+        field.style.borderColor = '';
+        if (!field.value.trim()) {
+          field.style.borderColor = 'var(--r1)';
+          field.focus();
+          valid = false;
+        }
+      });
+      if (!valid) return;
+
+      // Replace this block with your actual form submission (e.g. Formspree, Netlify Forms, or API call)
+      form.style.display = 'none';
+      formSuccess.style.display = 'block';
+
+      // Example: to wire up Formspree, add action="https://formspree.io/f/YOUR_ID" to <form> and remove e.preventDefault()
+    });
+  </script>
+</body>
+</html>
